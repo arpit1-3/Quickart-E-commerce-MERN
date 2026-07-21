@@ -11,7 +11,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cors(
   { 
-    origin: ['http://localhost:5173', 'http://127.0.0.1:5173'],
+    origin: ['http://localhost:5173', 'http://127.0.0.1:5173', process.env.FRONTEND_URL],
     credentials: true,
 
   }
@@ -23,7 +23,7 @@ app.listen(PORT, () => {
 });
 
 app.get('/', (req, res) => {
-  res.send('Quickart Backend is working properly!');
+  res.send('Quickcart Backend is working properly!');
 });
 
 app.use('/api/auth', require('./routes/authRoutes'));
