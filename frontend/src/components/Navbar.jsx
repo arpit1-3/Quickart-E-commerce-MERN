@@ -2,6 +2,7 @@ import { useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import { useSelector } from 'react-redux';
+import toast from 'react-hot-toast';
 import '../styles/navbar.css';
 import '../styles/global.css';
 import logo from '../assets/QuickcartLogo.png';
@@ -13,6 +14,7 @@ const Navbar = () => {
 
   const handleLogout = () => {
     logout();
+    toast.success('Logged out');
     navigate('/login');
   };
 

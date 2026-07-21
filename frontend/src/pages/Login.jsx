@@ -21,6 +21,7 @@ const Login = () => {
       const data = await res.json();
       if (res.ok) {
         login(data);
+        toast.success('Login successful!');
         navigate('/');
       } else {
         toast.error(data.message || 'Login failed');
