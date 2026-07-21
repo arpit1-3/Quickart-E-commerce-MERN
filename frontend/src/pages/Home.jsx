@@ -23,7 +23,7 @@ const Home = () => {
   return (
     <div className="home-container">
       <div className="hero-banner">
-        <h1>Welcome to Quickart</h1>
+        <h1>Welcome to Quickcart</h1>
         <p>Discover the best products at unbeatable prices.</p>
       </div>
       <h2>Featured Products</h2>

@@ -3,6 +3,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import { clearCart } from '../redux/cartSlice';
+import toast from 'react-hot-toast';
 
 const Checkout = () => {
   const { user } = useContext(AuthContext);
@@ -31,12 +32,13 @@ const Checkout = () => {
         if (fallback) {
           return bypassPayment();
         } else {
-          return alert("Payment failed to initialize");
+          toast.error("Payment failed to initialize");
+          return;
         }
       }
 
       const options = {
-        key: 'rzp_test_dummykey123', // Student dummy fallback
+        key: orderData.key_id || 'rzp_test_dummykey123', // use backend-provided key_id or fallback
         amount: orderData.amount,
         currency: orderData.currency,
         name: 'Quickart',
@@ -57,20 +59,21 @@ const Checkout = () => {
               },
               body: JSON.stringify({
                 items: cartItems,
-                totalAmount: totalPrice,
+                totalPrice: totalPrice,
                 address,
-                paymentId: response.razorpay_payment_id
+                paymentID: response.razorpay_payment_id
               })
             });
 
             if (saveOrderRes.ok) {
               dispatch(clearCart());
+              toast.success('Order placed successfully');
               navigate('/ordersuccess');
             } else {
-              alert('Order saving failed');
+              toast.error('Order saving failed');
             }
           } else {
-            alert('Payment verification failed');
+            toast.error('Payment verification failed');
           }
         },
         prefill: {
@@ -99,13 +102,14 @@ const Checkout = () => {
       },
       body: JSON.stringify({
         items: cartItems,
-        totalAmount: totalPrice,
+        totalPrice: totalPrice,
         address,
-        paymentId: 'bypass_txn_' + Date.now()
+        paymentID: 'bypass_txn_' + Date.now()
       })
     });
     if (saveOrderRes.ok) {
       dispatch(clearCart());
+      toast.success('Order placed successfully (bypass)');
       navigate('/ordersuccess');
     }
   };
@@ -113,7 +117,7 @@ const Checkout = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!user) {
-      alert("Please login first");
+      toast.error("Please login first");
       navigate('/login');
       return;
     }

@@ -4,7 +4,7 @@ import { AuthContext } from '../context/AuthContext';
 import { useSelector } from 'react-redux';
 import '../styles/navbar.css';
 import '../styles/global.css';
-import logo from '../assets/QuickartLogo.png';
+import logo from '../assets/QuickcartLogo.png';
 
 const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
@@ -21,7 +21,7 @@ const Navbar = () => {
       <div className="navbar-brand">
         <Link to="/">
           <img src={logo} alt="Quickart" style={{ height: '36px', width: '36px', borderRadius: '8px', objectFit: 'cover', filter: 'drop-shadow(0 2px 8px rgba(249, 115, 22, 0.35))' }} />
-          Quickart
+         Quickcart
         </Link>
       </div>
       <ul className="navbar-links">

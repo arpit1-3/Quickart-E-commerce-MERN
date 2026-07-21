@@ -29,7 +29,7 @@ const Footer = () => {
         </div>
         
         <div style={{ color: '#a1a1aa', fontSize: '0.9rem' }}>
-          &copy; {new Date().getFullYear()} Quickart. All rights reserved.
+          &copy; {new Date().getFullYear()}Quickcart. All rights reserved.
         </div>
       </div>
     </footer>

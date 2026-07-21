@@ -25,9 +25,9 @@ const registerUser = async (req, res) => {
         if (user) {
             const otp = Math.floor(100000 + Math.random() * 900000).toString();
 
-            const message = `Your OTP for Quickart registration is: ${otp}`;
+            const message = `Your OTP for Quickcart registration is: ${otp}`;
 
-            await sendEmail(email, 'Quickart Registration OTP', message);
+            await sendEmail(email, 'Quickcart Registration OTP', message);
             
             res.status(201).json({
                 _id: user._id,

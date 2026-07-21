@@ -1,6 +1,7 @@
 import React, { useState, useContext } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
+import toast from 'react-hot-toast';
 import '../styles/auth.css';
 
 const Login = () => {
@@ -22,7 +23,7 @@ const Login = () => {
         login(data);
         navigate('/');
       } else {
-        alert(data.message);
+        toast.error(data.message || 'Login failed');
       }
     } catch (error) {
       console.error(error);
@@ -37,6 +38,7 @@ const Login = () => {
         <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
         <button type="submit" className="btn">Login</button>
         <p>Don't have an account? <Link to="/register">Register</Link></p>
+        
       </form>
     </div>
   );

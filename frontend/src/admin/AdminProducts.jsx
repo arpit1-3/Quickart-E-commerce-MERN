@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
+import toast from 'react-hot-toast';
 
 const AdminProducts = () => {
   const { user } = useContext(AuthContext);
@@ -16,14 +17,22 @@ const AdminProducts = () => {
   }, []);
 
   const handleDelete = async (id) => {
-    if (window.confirm('Are you strictly sure you want to delete this?')) {
+    if (!window.confirm('Are you strictly sure you want to delete this?')) return;
+    try {
       const res = await fetch(`/api/products/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${user.token}` }
       });
       if (res.ok) {
         setProducts(products.filter(p => p._id !== id));
+        toast.success('Product deleted');
+      } else {
+        const data = await res.json();
+        toast.error(data.message || 'Failed to delete product');
       }
+    } catch (err) {
+      console.error(err);
+      toast.error('Failed to delete product');
     }
   };
 

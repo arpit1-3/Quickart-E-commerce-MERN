@@ -41,7 +41,7 @@ const AdminUsers = () => {
                     {u.role.toUpperCase()}
                   </span>
                 </td>
-                <td style={tdStyle}>{new Date(u.createdAt).toLocaleDateString()}</td>
+                <td style={tdStyle}>{u.createdAt ? new Date(u.createdAt).toLocaleDateString() : 'N/A'}</td>
               </tr>
             ))}
           </tbody>
