@@ -39,7 +39,7 @@ const About = () => {
       </p>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px', marginTop: '20px' }}>
-        <a href="https://arpit1-3.github.io/Personal-Portfolio" target="_blank" rel="noreferrer" style={socialBtnStyle}>🌐 Portfolio</a>
+        <a href="https://arpit-personal-portfolio.vercel.app/" target="_blank" rel="noreferrer" style={socialBtnStyle}>🌐 Portfolio</a>
         {/* <a href="https://youtube.com/@shivanshvasu" target="_blank" rel="noreferrer" style={{ ...socialBtnStyle, background: 'rgba(239, 68, 68, 0.2)', borderColor: '#ef4444', color: '#ef4444' }}>📺 YouTube</a> */}
         <a href="https://instagram.com/arpitp13_" target="_blank" rel="noreferrer" style={{ ...socialBtnStyle, background: 'rgba(236, 72, 153, 0.2)', borderColor: '#ec4899', color: '#ec4899' }}>📸 Instagram</a>
         <a href="https://www.linkedin.com/in/arpit-pal13/" target="_blank" rel="noreferrer" style={{ ...socialBtnStyle, background: 'rgba(59, 130, 246, 0.2)', borderColor: '#3b82f6', color: '#3b82f6' }}>💼 LinkedIn</a>
