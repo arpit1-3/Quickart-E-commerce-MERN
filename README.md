@@ -1,4 +1,4 @@
-# Quickart — Full-Stack MERN E-Commerce Platform
+# Quickart - Full-Stack MERN E-Commerce Platform
 
 Quickart is a full-stack e-commerce web application built using the MERN stack (MongoDB, Express.js, React.js, Node.js). It supports secure user authentication, integrated payments, image uploads, and a dedicated admin dashboard for managing products and orders.
 
